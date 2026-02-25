@@ -8,8 +8,13 @@ app.use(express.json());
 app.use(express.urlencoded());
 
 const connectDB = async () => {
-  await mongoose.connect(process.env.DB_URL);
-  console.log("DB Connected");
+  try {
+    await mongoose.connect(process.env.DB_URL);
+    console.log("DB Connected");
+    //Add catch statement to handel errors
+  } catch (error) {
+    console.log(error);
+  }
 };
 connectDB();
 

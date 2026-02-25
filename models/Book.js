@@ -19,4 +19,6 @@ const bookSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model("Book", bookSchema);
+// Add model to seperate variable
+const Book = mongoose.model("Book", bookSchema);
+module.exports = Book;
